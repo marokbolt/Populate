@@ -1294,24 +1294,6 @@ Return ONLY valid JSON, no markdown code blocks, no explanation text.`,
                         animate={{ opacity: 1 }}
                         className="space-y-4"
                     >
-                        {/* Audio context indicator */}
-                        {audioContext && (
-                            <div className="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-blue-400 text-sm">🎤</span>
-                                        <div className="text-blue-400 text-xs font-medium">Voice recording attached</div>
-                                    </div>
-                                    <button
-                                        onClick={() => setAudioContext(null)}
-                                        className="text-blue-400/60 hover:text-blue-400 text-xs"
-                                    >
-                                        Remove
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-
                         {/* Error display */}
                         {error && (
                             <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-red-400 text-sm">
