@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "Populate",
+    "version": "1.0.0",
+    "description": "AI-powered form filler with voice input and smart field mapping",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>",
+        "https://generativelanguage.googleapis.com/*",
+        "https://api.anthropic.com/*",
+        "https://api.openai.com/*",
+        "https://api.gumroad.com/*"
+    ],
+    "action": {
+        "default_title": "Open Populate"
+    },
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

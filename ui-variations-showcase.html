@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Filler UI - 10 Design Variations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       GLOBAL RESET & BASE STYLES
+    ======================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+      min-height: 100vh;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       NAVIGATION / SIDEBAR
+    ======================================== */
+    .nav-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 280px;
+      height: 100vh;
+      background: rgba(15, 15, 20, 0.95);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .nav-sidebar h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 0%, #888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-sidebar .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li {
+      margin-bottom: 4px;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: #888;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-list a:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .nav-list a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-number {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ========================================
+       MAIN CONTENT AREA
+    ======================================== */
+    .main-content {
+      margin-left: 280px;
+      padding: 48px 64px;
+    }
+
+    .variation-section {
+      margin-bottom: 120px;
+      scroll-margin-top: 48px;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-number {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      font-size: 15px;
+      color: #888;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       PREVIEW CONTAINER
+    ======================================== */
+    .preview-container {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .preview-wrapper {
+      flex-shrink: 0;
+    }
+
+    .details-panel {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .details-panel h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #666;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch::after {
+      content: attr(data-name);
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: #666;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .swatch:hover::after {
+      opacity: 1;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4ade80;
+    }
+
+    /* ========================================
+       BASE TRAY STYLES (Shared)
+    ======================================== */
+    .tray {
+      width: 380px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .tray-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tray-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tray-logo-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .tray-logo-text {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .tray-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tray-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tray-content {
+      padding: 0 24px 24px;
+    }
+
+    .tray-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+
+    /* ========================================
+       CARD SYSTEM (with hover pop-out effect)
+    ======================================== */
+    .cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cards-container:hover .card {
+      opacity: 0.5;
+      filter: blur(1px);
+      transform: scale(0.98);
+    }
+
+    .cards-container .card:hover {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: translateY(-4px) scale(1.02) !important;
+      z-index: 10;
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.6;
+    }
+
+    .card-value {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .card-confidence {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ========================================
+       INPUT STYLES
+    ======================================== */
+    .tray-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .tray-textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+      resize: none;
+      min-height: 100px;
+    }
+
+    /* ========================================
+       BUTTON STYLES
+    ======================================== */
+    .tray-action-btn {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 50px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 16px;
+    }
+
+    .tray-action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tray-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ========================================
+       VARIATION 1: OBSIDIAN GLASS
+    ======================================== */
+    .v1 .tray {
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .v1 .tray-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .v1 .tray-logo-icon {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    }
+
+    .v1 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v1 .tray-logo-text {
+      color: #fff;
+    }
+
+    .v1 .tray-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: #888;
+    }
+
+    .v1 .tray-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .v1 .tray-section-title {
+      color: #888;
+    }
+
+    .v1 .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .v1 .card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 20px 40px -20px rgba(59, 130, 246, 0.3);
+    }
+
+    .v1 .card-label {
+      color: #666;
+    }
+
+    .v1 .card-value {
+      color: #fff;
+    }
+
+    .v1 .card-confidence {
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    }
+
+    .v1 .tray-input, .v1 .tray-textarea {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .v1 .tray-input::placeholder, .v1 .tray-textarea::placeholder {
+      color: #555;
+    }
+
+    .v1 .tray-input:focus, .v1 .tray-textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .v1 .tray-action-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      color: #fff;
+    }
+
+    .v1 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 2: ARCTIC FROST
+    ======================================== */
+    .v2 .tray {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .v2 .tray-header {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .v2 .tray-logo-icon {
+      background: #0f172a;
+    }
+
+    .v2 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v2 .tray-logo-text {
+      color: #0f172a;
+    }
+
+    .v2 .tray-btn {
+      background: #fff;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .v2 .tray-btn:hover {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .v2 .tray-section-title {
+      color: #64748b;
+    }
+
+    .v2 .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .v2 .card:hover {
+      background: #fff;
+      border-color: #0f172a;
+      box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.2);
+    }
+
+    .v2 .card-label {
+      color: #94a3b8;
+    }
+
+    .v2 .card-value {
+      color: #0f172a;
+    }
+
+    .v2 .card-confidence {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+    }
+
+    .v2 .tray-input, .v2 .tray-textarea {
+      background: #fff;
+      border-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .v2 .tray-input::placeholder, .v2 .tray-textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .v2 .tray-input:focus, .v2 .tray-textarea:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .v2 .tray-action-btn {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .v2 .tray-action-btn:hover {
+      background: #1e293b;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.4);
+    }
+
+    /* ========================================
+       VARIATION 3: SUNSET TERRACOTTA
+    ======================================== */
+    .v3 .tray {
+      background: linear-gradient(180deg, #fefdfb 0%, #fdf8f5 100%);
+      border: 1px solid #e8ddd5;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .v3 .tray-header {
+      border-bottom: 1px solid rgba(216, 180, 160, 0.3);
+    }
+
+    .v3 .tray-logo-icon {
+      background: linear-gradient(135deg, #d97757 0%, #e58774 100%);
+      border-radius: 12px;
+    }
+
+    .v3 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v3 .tray-logo-text {
+      color: #3d2f27;
+    }
+
+    .v3 .tray-btn {
+      background: rgba(217, 119, 87, 0.1);
+      color: #d97757;
+    }
+
+    .v3 .tray-btn:hover {
+      background: rgba(217, 119, 87, 0.2);
+      color: #c56648;
+    }
+
+    .v3 .tray-section-title {
+      color: #a08779;
+    }
+
+    .v3 .card {
+      background: #fff;
+      border: 1px solid #e8ddd5;
+    }
+
+    .v3 .card:hover {
+      background: #fff;
+      border-color: #d97757;
+      box-shadow: 0 20px 40px -20px rgba(217, 119, 87, 0.25);
+    }
+
+    .v3 .card-label {
+      color: #a08779;
+    }
+
+    .v3 .card-value {
+      color: #3d2f27;
+    }
+
+    .v3 .card-confidence {
+      background: #7c8c7c;
+      box-shadow: 0 0 8px rgba(124, 140, 124, 0.5);
+    }
+
+    .v3 .tray-input, .v3 .tray-textarea {
+      background: #fff;
+      border-color: #e8ddd5;
+      color: #3d2f27;
+    }
+
+    .v3 .tray-input::placeholder, .v3 .tray-textarea::placeholder {
+      color: #c4b5aa;
+    }
+
+    .v3 .tray-input:focus, .v3 .tray-textarea:focus {
+      border-color: #d97757;
+      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12);
+    }
+
+    .v3 .tray-action-btn {
+      background: linear-gradient(135deg, #d97757 0%, #e58774 100%);
+      color: #fff;
+    }
+
+    .v3 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(217, 119, 87, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 4: MIDNIGHT EMERALD
+    ======================================== */
+    .v4 .tray {
+      background: linear-gradient(180deg, #0d1f17 0%, #071510 100%);
+      border: 1px solid rgba(52, 211, 153, 0.15);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .v4 .tray-header {
+      border-bottom: 1px solid rgba(52, 211, 153, 0.1);
+    }
+
+    .v4 .tray-logo-icon {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    }
+
+    .v4 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v4 .tray-logo-text {
+      color: #ecfdf5;
+    }
+
+    .v4 .tray-btn {
+      background: rgba(52, 211, 153, 0.1);
+      color: #6ee7b7;
+    }
+
+    .v4 .tray-btn:hover {
+      background: rgba(52, 211, 153, 0.2);
+      color: #a7f3d0;
+    }
+
+    .v4 .tray-section-title {
+      color: #6ee7b7;
+    }
+
+    .v4 .card {
+      background: rgba(52, 211, 153, 0.05);
+      border: 1px solid rgba(52, 211, 153, 0.1);
+    }
+
+    .v4 .card:hover {
+      background: rgba(52, 211, 153, 0.1);
+      border-color: #34d399;
+      box-shadow: 0 20px 40px -20px rgba(52, 211, 153, 0.3);
+    }
+
+    .v4 .card-label {
+      color: #6ee7b7;
+    }
+
+    .v4 .card-value {
+      color: #ecfdf5;
+    }
+
+    .v4 .card-confidence {
+      background: #34d399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+    }
+
+    .v4 .tray-input, .v4 .tray-textarea {
+      background: rgba(52, 211, 153, 0.05);
+      border-color: rgba(52, 211, 153, 0.15);
+      color: #ecfdf5;
+    }
+
+    .v4 .tray-input::placeholder, .v4 .tray-textarea::placeholder {
+      color: rgba(110, 231, 183, 0.5);
+    }
+
+    .v4 .tray-input:focus, .v4 .tray-textarea:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+    }
+
+    .v4 .tray-action-btn {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: #fff;
+    }
+
+    .v4 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(52, 211, 153, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 5: LAVENDER DREAMS
+    ======================================== */
+    .v5 .tray {
+      background: linear-gradient(180deg, #faf8ff 0%, #f5f3ff 100%);
+      border: 1px solid #e9e3ff;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .v5 .tray-header {
+      border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    }
+
+    .v5 .tray-logo-icon {
+      background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+      border-radius: 14px;
+    }
+
+    .v5 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v5 .tray-logo-text {
+      color: #3b2e5a;
+    }
+
+    .v5 .tray-btn {
+      background: rgba(139, 92, 246, 0.08);
+      color: #8b5cf6;
+    }
+
+    .v5 .tray-btn:hover {
+      background: rgba(139, 92, 246, 0.15);
+      color: #7c3aed;
+    }
+
+    .v5 .tray-section-title {
+      color: #a78bfa;
+    }
+
+    .v5 .card {
+      background: #fff;
+      border: 1px solid #e9e3ff;
+    }
+
+    .v5 .card:hover {
+      background: #fff;
+      border-color: #8b5cf6;
+      box-shadow: 0 20px 40px -20px rgba(139, 92, 246, 0.25);
+    }
+
+    .v5 .card-label {
+      color: #a78bfa;
+    }
+
+    .v5 .card-value {
+      color: #3b2e5a;
+    }
+
+    .v5 .card-confidence {
+      background: #a78bfa;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+    }
+
+    .v5 .tray-input, .v5 .tray-textarea {
+      background: #fff;
+      border-color: #e9e3ff;
+      color: #3b2e5a;
+    }
+
+    .v5 .tray-input::placeholder, .v5 .tray-textarea::placeholder {
+      color: #c4b5fd;
+    }
+
+    .v5 .tray-input:focus, .v5 .tray-textarea:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .v5 .tray-action-btn {
+      background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+      color: #fff;
+    }
+
+    .v5 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 6: CARBON NOIR
+    ======================================== */
+    .v6 .tray {
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .v6 .tray-header {
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .v6 .tray-logo-icon {
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    .v6 .tray-logo-icon svg {
+      color: #0a0a0a;
+    }
+
+    .v6 .tray-logo-text {
+      color: #fff;
+    }
+
+    .v6 .tray-btn {
+      background: #1a1a1a;
+      color: #666;
+    }
+
+    .v6 .tray-btn:hover {
+      background: #252525;
+      color: #fff;
+    }
+
+    .v6 .tray-section-title {
+      color: #444;
+    }
+
+    .v6 .card {
+      background: #111;
+      border: 1px solid #1a1a1a;
+    }
+
+    .v6 .card:hover {
+      background: #151515;
+      border-color: #333;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .v6 .card-label {
+      color: #555;
+    }
+
+    .v6 .card-value {
+      color: #fff;
+    }
+
+    .v6 .card-confidence {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    .v6 .tray-input, .v6 .tray-textarea {
+      background: #111;
+      border-color: #1a1a1a;
+      color: #fff;
+    }
+
+    .v6 .tray-input::placeholder, .v6 .tray-textarea::placeholder {
+      color: #444;
+    }
+
+    .v6 .tray-input:focus, .v6 .tray-textarea:focus {
+      border-color: #333;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+    }
+
+    .v6 .tray-action-btn {
+      background: #fff;
+      color: #0a0a0a;
+    }
+
+    .v6 .tray-action-btn:hover {
+      background: #f0f0f0;
+      box-shadow: 0 10px 30px -10px rgba(255, 255, 255, 0.2);
+    }
+
+    /* ========================================
+       VARIATION 7: OCEAN DEPTH
+    ======================================== */
+    .v7 .tray {
+      background: linear-gradient(180deg, #0c1929 0%, #0a1628 100%);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .v7 .tray-header {
+      border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+    }
+
+    .v7 .tray-logo-icon {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+    }
+
+    .v7 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v7 .tray-logo-text {
+      color: #e0f2fe;
+    }
+
+    .v7 .tray-btn {
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+    }
+
+    .v7 .tray-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+    }
+
+    .v7 .tray-section-title {
+      color: #7dd3fc;
+    }
+
+    .v7 .card {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.1);
+    }
+
+    .v7 .card:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 40px -20px rgba(56, 189, 248, 0.3);
+    }
+
+    .v7 .card-label {
+      color: #7dd3fc;
+    }
+
+    .v7 .card-value {
+      color: #e0f2fe;
+    }
+
+    .v7 .card-confidence {
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    .v7 .tray-input, .v7 .tray-textarea {
+      background: rgba(56, 189, 248, 0.05);
+      border-color: rgba(56, 189, 248, 0.15);
+      color: #e0f2fe;
+    }
+
+    .v7 .tray-input::placeholder, .v7 .tray-textarea::placeholder {
+      color: rgba(125, 211, 252, 0.5);
+    }
+
+    .v7 .tray-input:focus, .v7 .tray-textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .v7 .tray-action-btn {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      color: #fff;
+    }
+
+    .v7 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 8: ROSE GOLD
+    ======================================== */
+    .v8 .tray {
+      background: linear-gradient(180deg, #1f1418 0%, #170d10 100%);
+      border: 1px solid rgba(251, 113, 133, 0.2);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .v8 .tray-header {
+      border-bottom: 1px solid rgba(251, 113, 133, 0.1);
+    }
+
+    .v8 .tray-logo-icon {
+      background: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
+      border-radius: 12px;
+    }
+
+    .v8 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v8 .tray-logo-text {
+      color: #fff1f2;
+    }
+
+    .v8 .tray-btn {
+      background: rgba(251, 113, 133, 0.1);
+      color: #fda4af;
+    }
+
+    .v8 .tray-btn:hover {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fecdd3;
+    }
+
+    .v8 .tray-section-title {
+      color: #fda4af;
+    }
+
+    .v8 .card {
+      background: rgba(251, 113, 133, 0.05);
+      border: 1px solid rgba(251, 113, 133, 0.1);
+    }
+
+    .v8 .card:hover {
+      background: rgba(251, 113, 133, 0.1);
+      border-color: #fb7185;
+      box-shadow: 0 20px 40px -20px rgba(251, 113, 133, 0.3);
+    }
+
+    .v8 .card-label {
+      color: #fda4af;
+    }
+
+    .v8 .card-value {
+      color: #fff1f2;
+    }
+
+    .v8 .card-confidence {
+      background: linear-gradient(135deg, #fb7185 0%, #fda4af 100%);
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.5);
+    }
+
+    .v8 .tray-input, .v8 .tray-textarea {
+      background: rgba(251, 113, 133, 0.05);
+      border-color: rgba(251, 113, 133, 0.15);
+      color: #fff1f2;
+    }
+
+    .v8 .tray-input::placeholder, .v8 .tray-textarea::placeholder {
+      color: rgba(253, 164, 175, 0.5);
+    }
+
+    .v8 .tray-input:focus, .v8 .tray-textarea:focus {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.15);
+    }
+
+    .v8 .tray-action-btn {
+      background: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
+      color: #fff;
+    }
+
+    .v8 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(251, 113, 133, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 9: GOLDEN HOUR
+    ======================================== */
+    .v9 .tray {
+      background: linear-gradient(180deg, #fffbf5 0%, #fef7ed 100%);
+      border: 1px solid #fde6c4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .v9 .tray-header {
+      border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+    }
+
+    .v9 .tray-logo-icon {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      border-radius: 10px;
+    }
+
+    .v9 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v9 .tray-logo-text {
+      color: #451a03;
+    }
+
+    .v9 .tray-btn {
+      background: rgba(245, 158, 11, 0.1);
+      color: #d97706;
+    }
+
+    .v9 .tray-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      color: #b45309;
+    }
+
+    .v9 .tray-section-title {
+      color: #d97706;
+    }
+
+    .v9 .card {
+      background: #fff;
+      border: 1px solid #fde6c4;
+    }
+
+    .v9 .card:hover {
+      background: #fffbf5;
+      border-color: #f59e0b;
+      box-shadow: 0 20px 40px -20px rgba(245, 158, 11, 0.25);
+    }
+
+    .v9 .card-label {
+      color: #d97706;
+    }
+
+    .v9 .card-value {
+      color: #451a03;
+    }
+
+    .v9 .card-confidence {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .v9 .tray-input, .v9 .tray-textarea {
+      background: #fff;
+      border-color: #fde6c4;
+      color: #451a03;
+    }
+
+    .v9 .tray-input::placeholder, .v9 .tray-textarea::placeholder {
+      color: #fcd34d;
+    }
+
+    .v9 .tray-input:focus, .v9 .tray-textarea:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+    }
+
+    .v9 .tray-action-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #fff;
+    }
+
+    .v9 .tray-action-btn:hover {
+      box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.5);
+    }
+
+    /* ========================================
+       VARIATION 10: AURORA BOREALIS
+    ======================================== */
+    .v10 .tray {
+      background: linear-gradient(180deg, #0f0f1a 0%, #0a0a12 100%);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      font-family: 'Space Grotesk', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .v10 .tray::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(180deg,
+        rgba(34, 211, 238, 0.1) 0%,
+        rgba(168, 85, 247, 0.08) 50%,
+        rgba(244, 63, 94, 0.05) 100%);
+      pointer-events: none;
+    }
+
+    .v10 .tray-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 1;
+    }
+
+    .v10 .tray-logo-icon {
+      background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f43f5e 100%);
+      border-radius: 10px;
+    }
+
+    .v10 .tray-logo-icon svg {
+      color: #fff;
+    }
+
+    .v10 .tray-logo-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f43f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .v10 .tray-btn {
+      background: rgba(168, 85, 247, 0.1);
+      color: #c4b5fd;
+    }
+
+    .v10 .tray-btn:hover {
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+    }
+
+    .v10 .tray-section-title {
+      color: #a78bfa;
+      position: relative;
+      z-index: 1;
+    }
+
+    .v10 .tray-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .v10 .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(168, 85, 247, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .v10 .card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: transparent;
+      border-image: linear-gradient(135deg, #22d3ee, #a855f7, #f43f5e) 1;
+      box-shadow:
+        0 20px 40px -20px rgba(168, 85, 247, 0.3),
+        0 0 30px -10px rgba(34, 211, 238, 0.2);
+    }
+
+    .v10 .card-label {
+      color: #c4b5fd;
+    }
+
+    .v10 .card-value {
+      color: #faf5ff;
+    }
+
+    .v10 .card-confidence {
+      background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+    }
+
+    .v10 .tray-input, .v10 .tray-textarea {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(168, 85, 247, 0.2);
+      color: #faf5ff;
+    }
+
+    .v10 .tray-input::placeholder, .v10 .tray-textarea::placeholder {
+      color: rgba(196, 181, 253, 0.5);
+    }
+
+    .v10 .tray-input:focus, .v10 .tray-textarea:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+    }
+
+    .v10 .tray-action-btn {
+      background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f43f5e 100%);
+      color: #fff;
+    }
+
+    .v10 .tray-action-btn:hover {
+      box-shadow:
+        0 10px 30px -10px rgba(168, 85, 247, 0.5),
+        0 0 20px -5px rgba(34, 211, 238, 0.3);
+    }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px currentColor; }
+      50% { box-shadow: 0 0 16px currentColor; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    /* ========================================
+       LOADING SKELETON
+    ======================================== */
+    .skeleton {
+      background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s linear infinite;
+      border-radius: 8px;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1200px) {
+      .preview-container {
+        flex-direction: column;
+      }
+
+      .details-panel {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-sidebar {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 24px;
+      }
+    }
+
+    /* ========================================
+       ICONS (SVG)
+    ======================================== */
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Sidebar -->
+  <nav class="nav-sidebar">
+    <h1>Form Filler UI</h1>
+    <p class="subtitle">10 Design Variations</p>
+    <ul class="nav-list">
+      <li><a href="#v1" class="active"><span class="nav-number">01</span> Obsidian Glass</a></li>
+      <li><a href="#v2"><span class="nav-number">02</span> Arctic Frost</a></li>
+      <li><a href="#v3"><span class="nav-number">03</span> Sunset Terracotta</a></li>
+      <li><a href="#v4"><span class="nav-number">04</span> Midnight Emerald</a></li>
+      <li><a href="#v5"><span class="nav-number">05</span> Lavender Dreams</a></li>
+      <li><a href="#v6"><span class="nav-number">06</span> Carbon Noir</a></li>
+      <li><a href="#v7"><span class="nav-number">07</span> Ocean Depth</a></li>
+      <li><a href="#v8"><span class="nav-number">08</span> Rose Gold</a></li>
+      <li><a href="#v9"><span class="nav-number">09</span> Golden Hour</a></li>
+      <li><a href="#v10"><span class="nav-number">10</span> Aurora Borealis</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- VARIATION 1: Obsidian Glass -->
+    <section id="v1" class="variation-section v1">
+      <div class="section-header">
+        <span class="section-number">VARIATION 01</span>
+        <h2 class="section-title">Obsidian Glass</h2>
+        <p class="section-description">Deep dark glassmorphism with blue-violet accents. Features frosted glass effect, subtle gradients, and neon-like glow states. Perfect for a futuristic, tech-forward aesthetic.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #0a0a0f;" data-name="Background"></div>
+            <div class="swatch" style="background: #3b82f6;" data-name="Primary"></div>
+            <div class="swatch" style="background: #8b5cf6;" data-name="Secondary"></div>
+            <div class="swatch" style="background: #4ade80;" data-name="Success"></div>
+            <div class="swatch" style="background: rgba(255,255,255,0.08);" data-name="Border"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> Glassmorphism with 40px blur</li>
+            <li><span class="feature-icon">✓</span> Blue-violet gradient accents</li>
+            <li><span class="feature-icon">✓</span> Neon glow on hover states</li>
+            <li><span class="feature-icon">✓</span> Inter font family</li>
+            <li><span class="feature-icon">✓</span> Soft shadow depth</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 2: Arctic Frost -->
+    <section id="v2" class="variation-section v2">
+      <div class="section-header">
+        <span class="section-number">VARIATION 02</span>
+        <h2 class="section-title" style="color: #0f172a;">Arctic Frost</h2>
+        <p class="section-description" style="color: #64748b;">Clean, minimal light theme with crisp white cards and slate accents. Professional and corporate-friendly with subtle shadows and sharp contrast.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3 style="color: #64748b;">Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #f8fafc;" data-name="Background"></div>
+            <div class="swatch" style="background: #0f172a;" data-name="Primary"></div>
+            <div class="swatch" style="background: #64748b;" data-name="Secondary"></div>
+            <div class="swatch" style="background: #22c55e;" data-name="Success"></div>
+            <div class="swatch" style="background: #e2e8f0;" data-name="Border"></div>
+          </div>
+          <h3 style="color: #64748b;">Features</h3>
+          <ul class="feature-list">
+            <li style="color: #475569;"><span class="feature-icon">✓</span> Light gradient background</li>
+            <li style="color: #475569;"><span class="feature-icon">✓</span> Crisp white card surfaces</li>
+            <li style="color: #475569;"><span class="feature-icon">✓</span> Slate-900 for high contrast</li>
+            <li style="color: #475569;"><span class="feature-icon">✓</span> Plus Jakarta Sans font</li>
+            <li style="color: #475569;"><span class="feature-icon">✓</span> Corporate-friendly aesthetic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 3: Sunset Terracotta -->
+    <section id="v3" class="variation-section v3">
+      <div class="section-header">
+        <span class="section-number" style="color: #a08779;">VARIATION 03</span>
+        <h2 class="section-title" style="color: #3d2f27;">Sunset Terracotta</h2>
+        <p class="section-description" style="color: #8a7568;">Warm, earthy tones inspired by desert sunsets. Features terracotta and sage accents on a cream canvas. Feels organic, inviting, and sophisticated.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3 style="color: #a08779;">Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #fefdfb;" data-name="Background"></div>
+            <div class="swatch" style="background: #d97757;" data-name="Primary"></div>
+            <div class="swatch" style="background: #7c8c7c;" data-name="Sage"></div>
+            <div class="swatch" style="background: #3d2f27;" data-name="Text"></div>
+            <div class="swatch" style="background: #e8ddd5;" data-name="Border"></div>
+          </div>
+          <h3 style="color: #a08779;">Features</h3>
+          <ul class="feature-list">
+            <li style="color: #6b5d52;"><span class="feature-icon">✓</span> Warm cream background</li>
+            <li style="color: #6b5d52;"><span class="feature-icon">✓</span> Terracotta gradient accents</li>
+            <li style="color: #6b5d52;"><span class="feature-icon">✓</span> Sage green confidence dots</li>
+            <li style="color: #6b5d52;"><span class="feature-icon">✓</span> Outfit font family</li>
+            <li style="color: #6b5d52;"><span class="feature-icon">✓</span> Organic, natural feel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 4: Midnight Emerald -->
+    <section id="v4" class="variation-section v4">
+      <div class="section-header">
+        <span class="section-number">VARIATION 04</span>
+        <h2 class="section-title">Midnight Emerald</h2>
+        <p class="section-description">Deep forest greens with luminous emerald accents. A luxurious, jewel-toned dark theme that feels premium and distinctive.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #0d1f17;" data-name="Background"></div>
+            <div class="swatch" style="background: #10b981;" data-name="Primary"></div>
+            <div class="swatch" style="background: #34d399;" data-name="Accent"></div>
+            <div class="swatch" style="background: #6ee7b7;" data-name="Light"></div>
+            <div class="swatch" style="background: #ecfdf5;" data-name="Text"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> Deep forest background</li>
+            <li><span class="feature-icon">✓</span> Emerald gradient buttons</li>
+            <li><span class="feature-icon">✓</span> Luminous green glows</li>
+            <li><span class="feature-icon">✓</span> Space Grotesk font</li>
+            <li><span class="feature-icon">✓</span> Jewel-toned luxury feel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 5: Lavender Dreams -->
+    <section id="v5" class="variation-section v5">
+      <div class="section-header">
+        <span class="section-number" style="color: #a78bfa;">VARIATION 05</span>
+        <h2 class="section-title" style="color: #3b2e5a;">Lavender Dreams</h2>
+        <p class="section-description" style="color: #7c6a9a;">Soft purple tones on a misty white canvas. A dreamy, calming aesthetic that feels gentle yet modern. Perfect for creative applications.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3 style="color: #a78bfa;">Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #faf8ff;" data-name="Background"></div>
+            <div class="swatch" style="background: #8b5cf6;" data-name="Primary"></div>
+            <div class="swatch" style="background: #a78bfa;" data-name="Accent"></div>
+            <div class="swatch" style="background: #3b2e5a;" data-name="Text"></div>
+            <div class="swatch" style="background: #e9e3ff;" data-name="Border"></div>
+          </div>
+          <h3 style="color: #a78bfa;">Features</h3>
+          <ul class="feature-list">
+            <li style="color: #5b4a7a;"><span class="feature-icon">✓</span> Misty lavender background</li>
+            <li style="color: #5b4a7a;"><span class="feature-icon">✓</span> Violet gradient buttons</li>
+            <li style="color: #5b4a7a;"><span class="feature-icon">✓</span> Soft purple shadows</li>
+            <li style="color: #5b4a7a;"><span class="feature-icon">✓</span> Sora font family</li>
+            <li style="color: #5b4a7a;"><span class="feature-icon">✓</span> Dreamy, calming aesthetic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 6: Carbon Noir -->
+    <section id="v6" class="variation-section v6">
+      <div class="section-header">
+        <span class="section-number">VARIATION 06</span>
+        <h2 class="section-title">Carbon Noir</h2>
+        <p class="section-description">Pure black and white minimalism taken to the extreme. High contrast, no color accents, just sophisticated monochrome elegance.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #0a0a0a;" data-name="Background"></div>
+            <div class="swatch" style="background: #ffffff;" data-name="Primary"></div>
+            <div class="swatch" style="background: #1a1a1a;" data-name="Surface"></div>
+            <div class="swatch" style="background: #666666;" data-name="Muted"></div>
+            <div class="swatch" style="background: #111111;" data-name="Card"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> True black background</li>
+            <li><span class="feature-icon">✓</span> Pure white accents</li>
+            <li><span class="feature-icon">✓</span> No color, only grayscale</li>
+            <li><span class="feature-icon">✓</span> DM Sans font</li>
+            <li><span class="feature-icon">✓</span> Ultra-minimal aesthetic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 7: Ocean Depth -->
+    <section id="v7" class="variation-section v7">
+      <div class="section-header">
+        <span class="section-number">VARIATION 07</span>
+        <h2 class="section-title">Ocean Depth</h2>
+        <p class="section-description">Deep navy blues with bright cyan accents. Inspired by the deep ocean, this theme feels vast, mysterious, and powerful.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #0c1929;" data-name="Background"></div>
+            <div class="swatch" style="background: #0ea5e9;" data-name="Primary"></div>
+            <div class="swatch" style="background: #38bdf8;" data-name="Accent"></div>
+            <div class="swatch" style="background: #7dd3fc;" data-name="Light"></div>
+            <div class="swatch" style="background: #e0f2fe;" data-name="Text"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> Deep navy background</li>
+            <li><span class="feature-icon">✓</span> Bright cyan gradients</li>
+            <li><span class="feature-icon">✓</span> Aquatic glow effects</li>
+            <li><span class="feature-icon">✓</span> Manrope font family</li>
+            <li><span class="feature-icon">✓</span> Ocean-inspired depth</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 8: Rose Gold -->
+    <section id="v8" class="variation-section v8">
+      <div class="section-header">
+        <span class="section-number">VARIATION 08</span>
+        <h2 class="section-title">Rose Gold</h2>
+        <p class="section-description">Luxurious dark theme with warm rose and pink accents. Elegant, fashionable, and distinctly premium feeling.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #1f1418;" data-name="Background"></div>
+            <div class="swatch" style="background: #f43f5e;" data-name="Primary"></div>
+            <div class="swatch" style="background: #fb7185;" data-name="Accent"></div>
+            <div class="swatch" style="background: #fda4af;" data-name="Light"></div>
+            <div class="swatch" style="background: #fff1f2;" data-name="Text"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> Dark burgundy background</li>
+            <li><span class="feature-icon">✓</span> Rose gradient buttons</li>
+            <li><span class="feature-icon">✓</span> Warm pink glows</li>
+            <li><span class="feature-icon">✓</span> Outfit font family</li>
+            <li><span class="feature-icon">✓</span> Premium fashion aesthetic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 9: Golden Hour -->
+    <section id="v9" class="variation-section v9">
+      <div class="section-header">
+        <span class="section-number" style="color: #d97706;">VARIATION 09</span>
+        <h2 class="section-title" style="color: #451a03;">Golden Hour</h2>
+        <p class="section-description" style="color: #92400e;">Warm amber and gold tones on a cream canvas. Inspired by sunset light, this theme feels optimistic, energetic, and inviting.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3 style="color: #d97706;">Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #fffbf5;" data-name="Background"></div>
+            <div class="swatch" style="background: #f59e0b;" data-name="Primary"></div>
+            <div class="swatch" style="background: #fbbf24;" data-name="Accent"></div>
+            <div class="swatch" style="background: #451a03;" data-name="Text"></div>
+            <div class="swatch" style="background: #fde6c4;" data-name="Border"></div>
+          </div>
+          <h3 style="color: #d97706;">Features</h3>
+          <ul class="feature-list">
+            <li style="color: #78350f;"><span class="feature-icon">✓</span> Warm cream background</li>
+            <li style="color: #78350f;"><span class="feature-icon">✓</span> Amber gradient buttons</li>
+            <li style="color: #78350f;"><span class="feature-icon">✓</span> Golden glow accents</li>
+            <li style="color: #78350f;"><span class="feature-icon">✓</span> Plus Jakarta Sans font</li>
+            <li style="color: #78350f;"><span class="feature-icon">✓</span> Optimistic, warm feel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIATION 10: Aurora Borealis -->
+    <section id="v10" class="variation-section v10">
+      <div class="section-header">
+        <span class="section-number">VARIATION 10</span>
+        <h2 class="section-title" style="background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f43f5e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Aurora Borealis</h2>
+        <p class="section-description">Multi-color gradient inspired by the Northern Lights. A bold, dynamic theme that shifts between cyan, purple, and rose for maximum visual impact.</p>
+      </div>
+      <div class="preview-container">
+        <div class="preview-wrapper">
+          <div class="tray">
+            <div class="tray-header">
+              <div class="tray-logo">
+                <div class="tray-logo-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <span class="tray-logo-text">Prism</span>
+              </div>
+              <div class="tray-controls">
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </button>
+                <button class="tray-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tray-content">
+              <p class="tray-section-title">Detected Fields</p>
+              <div class="cards-container">
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">First Name</p>
+                  <p class="card-value">Alexander</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Last Name</p>
+                  <p class="card-value">Thompson</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Email Address</p>
+                  <p class="card-value">alex.thompson@email.com</p>
+                </div>
+                <div class="card">
+                  <span class="card-confidence"></span>
+                  <p class="card-label">Phone Number</p>
+                  <p class="card-value">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <button class="tray-action-btn">Fill All Fields</button>
+            </div>
+          </div>
+        </div>
+        <div class="details-panel">
+          <h3>Color Palette</h3>
+          <div class="color-swatches">
+            <div class="swatch" style="background: #0f0f1a;" data-name="Background"></div>
+            <div class="swatch" style="background: #22d3ee;" data-name="Cyan"></div>
+            <div class="swatch" style="background: #a855f7;" data-name="Purple"></div>
+            <div class="swatch" style="background: #f43f5e;" data-name="Rose"></div>
+            <div class="swatch" style="background: linear-gradient(135deg, #22d3ee, #a855f7, #f43f5e);" data-name="Gradient"></div>
+          </div>
+          <h3>Features</h3>
+          <ul class="feature-list">
+            <li><span class="feature-icon">✓</span> Deep space background</li>
+            <li><span class="feature-icon">✓</span> Multi-color gradient text</li>
+            <li><span class="feature-icon">✓</span> Aurora glow overlay</li>
+            <li><span class="feature-icon">✓</span> Space Grotesk font</li>
+            <li><span class="feature-icon">✓</span> Maximum visual impact</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Navigation active state
+    const navLinks = document.querySelectorAll('.nav-list a');
+    const sections = document.querySelectorAll('.variation-section');
+
+    function setActiveNav() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', setActiveNav);
+
+    // Smooth scroll for nav links
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Add ripple effect to buttons
+    document.querySelectorAll('.tray-action-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.style.cssText = `
+          position: absolute;
+          background: rgba(255,255,255,0.3);
+          border-radius: 50%;
+          transform: scale(0);
+          animation: ripple 0.6s ease-out;
+          pointer-events: none;
+        `;
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+
+        this.style.position = 'relative';
+        this.style.overflow = 'hidden';
+        this.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Add keyframes for ripple
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Card click expansion simulation
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', function() {
+        this.classList.toggle('expanded');
+        if (this.classList.contains('expanded')) {
+          this.style.padding = '20px';
+          setTimeout(() => {
+            this.style.padding = '16px';
+            this.classList.remove('expanded');
+          }, 300);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

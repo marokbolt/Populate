@@ -1,0 +1,5 @@
+Notes from Jan 10th Meeting:
+- Client confirmed shipping address is 123 Starship Lane, Houston, TX.
+- They want the "Expedited Shipping" option selected.
+- Project status should be marked as "Active".
+- Add a note: "High priority mission. Do not delay."

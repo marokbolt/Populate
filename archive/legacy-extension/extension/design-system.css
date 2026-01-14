@@ -1,0 +1,198 @@
+/* 
+ * Prism - Claude-Inspired Design System 
+ * Refined for High Visibility and Professional feel
+ */
+
+:root {
+    --p-bg: #F9F7F2;
+    --p-surface: #FFFFFF;
+    --p-border: #E8E2D9;
+    --p-text: #1A1A18;
+    --p-text-muted: #6B6964;
+    --p-accent: #D97757;
+    --p-accent-dark: #C56648;
+    --p-font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+    --p-font-mono: 'JetBrains Mono', monospace;
+}
+
+.prism-tray {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 400px;
+    background: var(--p-bg);
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15), 0 18px 36px -18px rgba(0, 0, 0, 0.1);
+    z-index: 2147483647;
+    font-family: var(--p-font-sans);
+    color: var(--p-text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.prism-header {
+    background: var(--p-surface);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--p-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prism-content {
+    padding: 24px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* INPUTS */
+.p-textarea {
+    width: 100%;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--p-text);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: var(--p-font-sans);
+}
+
+.p-textarea:focus {
+    border-color: var(--p-accent);
+}
+
+/* BUTTONS - HIGH VISIBILITY */
+.p-btn {
+    background: var(--p-text);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-btn:hover {
+    background: #000000;
+    transform: translateY(-1px);
+}
+
+.p-btn-secondary {
+    background: var(--p-surface);
+    color: var(--p-text);
+    border: 1px solid var(--p-border);
+}
+
+.p-btn-secondary:hover {
+    background: #F5F5F0;
+    border-color: #D1CDBC;
+}
+
+.p-mic-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.p-mic-btn.active {
+    background: var(--p-accent);
+    color: white;
+    border-color: var(--p-accent);
+    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.2);
+}
+
+/* DROPZONE */
+.p-dropzone {
+    border: 2px dashed var(--p-border);
+    border-radius: 10px;
+    padding: 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--p-text-muted);
+    background: rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.p-dropzone:hover,
+.p-dropzone.active {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+    background: #FFFFFF;
+}
+
+/* REVIEW ITEMS */
+.p-review-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.p-review-label {
+    font-family: var(--p-font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--p-text-muted);
+    margin-bottom: 6px;
+}
+
+.p-review-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--p-text);
+    padding: 4px 0;
+    outline: none;
+}
+
+.p-review-input:focus {
+    border-bottom-color: var(--p-accent);
+}
+
+.p-review-source {
+    font-size: 10px;
+    color: var(--p-accent);
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* LOADING */
+.p-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #E5E5E0;
+    border-top-color: var(--p-accent);
+    border-radius: 50%;
+    animation: p-spin 0.8s linear infinite;
+}
+
+@keyframes p-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

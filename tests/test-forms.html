@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism AI | Testing Grounds</title>
+    <style>
+        :root {
+            --bg: #F9F7F2;
+            --surface: #FFFFFF;
+            --border: #E8E2D9;
+            --accent: #D97757;
+            --text: #1A1A18;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-opt {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Prism AI Testing Grounds</h1>
+    <p>This page contains various form structures to test detection and filling robustness.</p>
+
+    <!-- Standard Form -->
+    <div class="form-section">
+        <h2>1. Standard Native Inputs</h2>
+        <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe">
+        </div>
+        <div class="field">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email">
+        </div>
+        <div class="field">
+            <label>Project Priority</label>
+            <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="priority" value="low"> Low</label>
+                <label class="radio-opt"><input type="radio" name="priority" value="medium"> Medium</label>
+                <label class="radio-opt"><input type="radio" name="priority" value="high"> High</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Forms Style (ARIA) -->
+    <div class="form-section">
+        <h2>2. Complex ARIA / Floating Labels</h2>
+        <div class="field" role="listitem">
+            <div id="label-q1" role="heading" style="font-weight:600; margin-bottom:12px;">What is your primary budget
+                for this mission?</div>
+            <input type="text" aria-labelledby="label-q1" placeholder="Enter amount">
+        </div>
+        <div class="field">
+            <label>Select Department</label>
+            <div role="listbox" style="border:1px solid var(--border); padding:8px; border-radius:6px; cursor:pointer;">
+                <div role="option" tabindex="0">Engineering</div>
+                <div role="option" tabindex="0">Logistics</div>
+                <div role="option" tabindex="0">Command</div>
+            </div>
+            <p style="font-size:11px; color:gray;">(This mimics custom JS-driven selects)</p>
+        </div>
+    </div>
+
+    <!-- Shadow DOM Simulation Container -->
+    <div class="form-section" id="shadow-container">
+        <h2>3. Shadow DOM (The "Unbreakable" Boss)</h2>
+        <div id="shadow-root"></div>
+    </div>
+
+    <!-- Multi-step 'Single-Field' Form -->
+    <div class="form-section" id="multi-step-form">
+        <h2>4. Multi-step 'Single-Field' (Typeform Style)</h2>
+        <div id="step-1" class="step">
+            <label>What is your favorite color?</label>
+            <input type="text" placeholder="Type your answer here...">
+            <button onclick="nextStep()"
+                style="margin-top:12px; background:var(--accent); color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Next</button>
+        </div>
+        <div id="step-2" class="step" style="display:none;">
+            <label>How many planets have you visited?</label>
+            <input type="text" placeholder="e.g. 5">
+            <button onclick="prevStep()"
+                style="margin-top:12px; background:var(--border); border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Back</button>
+        </div>
+    </div>
+
+    <!-- Custom Checkbox/Radio (ARIA) -->
+    <div class="form-section">
+        <h2>5. Custom Checkbox/Radio (ARIA)</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">These use role="checkbox" and role="radio" with aria-checked (like custom React/Vue components)</p>
+
+        <div class="field">
+            <label>Agree to Terms</label>
+            <div
+                role="checkbox"
+                aria-checked="false"
+                tabindex="0"
+                aria-label="I agree to the terms and conditions"
+                style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; border:1px solid var(--border); border-radius:6px;"
+                onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true')"
+            >
+                <span style="width:18px; height:18px; border:2px solid var(--accent); border-radius:4px; display:flex; align-items:center; justify-content:center;">
+                    <span class="check-icon" style="display:none;">✓</span>
+                </span>
+                <span>I agree to the terms and conditions</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Subscribe to Newsletter</label>
+            <div
+                role="checkbox"
+                aria-checked="false"
+                tabindex="0"
+                aria-labelledby="newsletter-label"
+                style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; border:1px solid var(--border); border-radius:6px;"
+                onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true')"
+            >
+                <span style="width:18px; height:18px; border:2px solid var(--accent); border-radius:4px; display:flex; align-items:center; justify-content:center;">
+                    <span class="check-icon" style="display:none;">✓</span>
+                </span>
+                <span id="newsletter-label">Yes, send me updates</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label id="contact-pref-label">Preferred Contact Method</label>
+            <div role="radiogroup" aria-labelledby="contact-pref-label" style="display:flex; gap:12px; flex-wrap:wrap;">
+                <div
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="0"
+                    data-value="email"
+                    style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; border:1px solid var(--border); border-radius:6px;"
+                    onclick="selectRadio(this)"
+                >
+                    <span style="width:16px; height:16px; border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                        <span class="radio-dot" style="display:none; width:8px; height:8px; background:var(--accent); border-radius:50%;"></span>
+                    </span>
+                    <span>Email</span>
+                </div>
+                <div
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="0"
+                    data-value="phone"
+                    style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; border:1px solid var(--border); border-radius:6px;"
+                    onclick="selectRadio(this)"
+                >
+                    <span style="width:16px; height:16px; border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                        <span class="radio-dot" style="display:none; width:8px; height:8px; background:var(--accent); border-radius:50%;"></span>
+                    </span>
+                    <span>Phone</span>
+                </div>
+                <div
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="0"
+                    data-value="sms"
+                    style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; border:1px solid var(--border); border-radius:6px;"
+                    onclick="selectRadio(this)"
+                >
+                    <span style="width:16px; height:16px; border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                        <span class="radio-dot" style="display:none; width:8px; height:8px; background:var(--accent); border-radius:50%;"></span>
+                    </span>
+                    <span>SMS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listbox/Combobox Patterns -->
+    <div class="form-section">
+        <h2>6. Listbox/Combobox Patterns</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">Custom dropdown patterns like MUI Select, Ant Design, Headless UI</p>
+
+        <div class="field">
+            <label id="country-label">Select Country</label>
+            <div
+                role="combobox"
+                aria-labelledby="country-label"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-controls="country-listbox"
+                tabindex="0"
+                style="border:1px solid var(--border); padding:10px 12px; border-radius:6px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"
+                onclick="toggleListbox('country-listbox', this)"
+            >
+                <span class="selected-value">Choose a country...</span>
+                <span style="font-size:10px;">▼</span>
+            </div>
+            <div
+                id="country-listbox"
+                role="listbox"
+                aria-labelledby="country-label"
+                style="display:none; border:1px solid var(--border); border-top:none; border-radius:0 0 6px 6px; max-height:150px; overflow-y:auto;"
+            >
+                <div role="option" aria-selected="false" tabindex="0" data-value="us" style="padding:10px 12px; cursor:pointer;" onclick="selectOption(this, 'country-listbox')">United States</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="uk" style="padding:10px 12px; cursor:pointer;" onclick="selectOption(this, 'country-listbox')">United Kingdom</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="ca" style="padding:10px 12px; cursor:pointer;" onclick="selectOption(this, 'country-listbox')">Canada</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="au" style="padding:10px 12px; cursor:pointer;" onclick="selectOption(this, 'country-listbox')">Australia</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="de" style="padding:10px 12px; cursor:pointer;" onclick="selectOption(this, 'country-listbox')">Germany</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label id="role-label">Select Role (Multi-select)</label>
+            <div
+                role="listbox"
+                aria-labelledby="role-label"
+                aria-multiselectable="true"
+                style="border:1px solid var(--border); border-radius:6px; padding:8px;"
+            >
+                <div role="option" aria-selected="false" tabindex="0" data-value="admin" style="padding:8px 12px; cursor:pointer; border-radius:4px; margin-bottom:4px;" onclick="toggleMultiOption(this)">Administrator</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="editor" style="padding:8px 12px; cursor:pointer; border-radius:4px; margin-bottom:4px;" onclick="toggleMultiOption(this)">Editor</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="viewer" style="padding:8px 12px; cursor:pointer; border-radius:4px; margin-bottom:4px;" onclick="toggleMultiOption(this)">Viewer</div>
+                <div role="option" aria-selected="false" tabindex="0" data-value="contributor" style="padding:8px 12px; cursor:pointer; border-radius:4px;" onclick="toggleMultiOption(this)">Contributor</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label id="autocomplete-label">Search City (Autocomplete Combobox)</label>
+            <div style="position:relative;">
+                <input
+                    type="text"
+                    role="combobox"
+                    aria-labelledby="autocomplete-label"
+                    aria-expanded="false"
+                    aria-autocomplete="list"
+                    aria-controls="city-listbox"
+                    placeholder="Start typing a city..."
+                    oninput="filterCities(this)"
+                >
+                <div
+                    id="city-listbox"
+                    role="listbox"
+                    style="display:none; position:absolute; top:100%; left:0; right:0; border:1px solid var(--border); border-top:none; border-radius:0 0 6px 6px; background:var(--surface); max-height:150px; overflow-y:auto; z-index:10;"
+                >
+                    <div role="option" aria-selected="false" tabindex="0" data-value="nyc" style="padding:10px 12px; cursor:pointer;">New York City</div>
+                    <div role="option" aria-selected="false" tabindex="0" data-value="la" style="padding:10px 12px; cursor:pointer;">Los Angeles</div>
+                    <div role="option" aria-selected="false" tabindex="0" data-value="chi" style="padding:10px 12px; cursor:pointer;">Chicago</div>
+                    <div role="option" aria-selected="false" tabindex="0" data-value="hou" style="padding:10px 12px; cursor:pointer;">Houston</div>
+                    <div role="option" aria-selected="false" tabindex="0" data-value="sf" style="padding:10px 12px; cursor:pointer;">San Francisco</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenteditable Fields -->
+    <div class="form-section">
+        <h2>7. Contenteditable Fields</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">Rich text editors and contenteditable divs (like TinyMCE, Quill, Draft.js)</p>
+
+        <div class="field">
+            <label id="bio-label">Bio / Description</label>
+            <div
+                contenteditable="true"
+                aria-labelledby="bio-label"
+                role="textbox"
+                aria-multiline="true"
+                style="min-height:100px; padding:12px; border:1px solid var(--border); border-radius:6px; outline:none;"
+                data-placeholder="Write something about yourself..."
+            ></div>
+        </div>
+
+        <div class="field">
+            <label>Notes (Plain contenteditable)</label>
+            <div
+                contenteditable="true"
+                style="min-height:60px; padding:12px; border:1px solid var(--border); border-radius:6px; outline:none;"
+                data-placeholder="Add your notes here..."
+            ></div>
+        </div>
+
+        <div class="field">
+            <label id="rich-editor-label">Rich Text Editor Simulation</label>
+            <div style="border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+                <div style="background:var(--bg); padding:8px; border-bottom:1px solid var(--border); display:flex; gap:8px;">
+                    <button type="button" style="padding:4px 8px; border:1px solid var(--border); border-radius:4px; background:white; cursor:pointer;">B</button>
+                    <button type="button" style="padding:4px 8px; border:1px solid var(--border); border-radius:4px; background:white; cursor:pointer; font-style:italic;">I</button>
+                    <button type="button" style="padding:4px 8px; border:1px solid var(--border); border-radius:4px; background:white; cursor:pointer; text-decoration:underline;">U</button>
+                </div>
+                <div
+                    contenteditable="true"
+                    aria-labelledby="rich-editor-label"
+                    role="textbox"
+                    aria-multiline="true"
+                    style="min-height:120px; padding:12px; outline:none;"
+                    data-placeholder="Start typing your content..."
+                ></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disabled/Hidden Fields -->
+    <div class="form-section">
+        <h2>8. Disabled/Hidden Fields</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">These fields should be SKIPPED by the form filler</p>
+
+        <div class="field">
+            <label for="disabled-text">Disabled Text Input</label>
+            <input type="text" id="disabled-text" disabled value="This is disabled" style="background:#f0f0f0; cursor:not-allowed;">
+        </div>
+
+        <div class="field">
+            <label for="readonly-text">Readonly Text Input</label>
+            <input type="text" id="readonly-text" readonly value="This is readonly" style="background:#f0f0f0;">
+        </div>
+
+        <div class="field" style="display:none;">
+            <label for="hidden-display-none">Hidden via display:none</label>
+            <input type="text" id="hidden-display-none" value="Should not be filled">
+        </div>
+
+        <div class="field" style="visibility:hidden; height:0; overflow:hidden;">
+            <label for="hidden-visibility">Hidden via visibility:hidden</label>
+            <input type="text" id="hidden-visibility" value="Should not be filled">
+        </div>
+
+        <input type="hidden" name="csrf_token" value="abc123">
+        <input type="hidden" name="form_id" value="form-001">
+
+        <div class="field">
+            <label for="aria-hidden-input">Input inside aria-hidden container</label>
+            <div aria-hidden="true">
+                <input type="text" id="aria-hidden-input" placeholder="Should be skipped">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="disabled-select">Disabled Select</label>
+            <select id="disabled-select" disabled style="background:#f0f0f0; cursor:not-allowed;">
+                <option>Option A</option>
+                <option>Option B</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Disabled ARIA Checkbox</label>
+            <div
+                role="checkbox"
+                aria-checked="false"
+                aria-disabled="true"
+                tabindex="-1"
+                style="display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); border-radius:6px; opacity:0.5; cursor:not-allowed;"
+            >
+                <span style="width:18px; height:18px; border:2px solid gray; border-radius:4px;"></span>
+                <span>Disabled checkbox (aria-disabled)</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="enabled-control">Enabled Field (for comparison)</label>
+            <input type="text" id="enabled-control" placeholder="This one SHOULD be filled">
+        </div>
+    </div>
+
+    <!-- Nested Iframes -->
+    <div class="form-section">
+        <h2>9. Nested Iframes</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">Form fields inside same-origin iframes</p>
+
+        <iframe
+            id="nested-form-iframe"
+            title="Embedded Form"
+            style="width:100%; height:250px; border:1px solid var(--border); border-radius:6px;"
+            srcdoc="
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { font-family: 'Inter', sans-serif; padding: 16px; margin: 0; background: #FDFCFA; }
+                        .field { margin-bottom: 16px; }
+                        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; color: #1A1A18; }
+                        input, textarea, select { width: 100%; padding: 8px; border: 1px solid #E8E2D9; border-radius: 4px; box-sizing: border-box; }
+                        h3 { margin: 0 0 16px 0; color: #D97757; font-size: 14px; }
+                    </style>
+                </head>
+                <body>
+                    <h3>Iframe Form Content</h3>
+                    <div class='field'>
+                        <label for='iframe-name'>Name (inside iframe)</label>
+                        <input type='text' id='iframe-name' name='iframe_name' placeholder='Enter your name'>
+                    </div>
+                    <div class='field'>
+                        <label for='iframe-email'>Email (inside iframe)</label>
+                        <input type='email' id='iframe-email' name='iframe_email' placeholder='you@example.com'>
+                    </div>
+                    <div class='field'>
+                        <label for='iframe-message'>Message (inside iframe)</label>
+                        <textarea id='iframe-message' name='iframe_message' rows='3' placeholder='Your message...'></textarea>
+                    </div>
+                </body>
+                </html>
+            "
+        ></iframe>
+    </div>
+
+    <!-- Date/Range/Color Inputs -->
+    <div class="form-section">
+        <h2>10. Date/Range/Color Inputs</h2>
+        <p style="font-size:12px; color:gray; margin-bottom:16px;">Native HTML5 input types</p>
+
+        <div class="field">
+            <label for="date-input">Date</label>
+            <input type="date" id="date-input" name="date" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="datetime-input">Date and Time</label>
+            <input type="datetime-local" id="datetime-input" name="datetime" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="time-input">Time</label>
+            <input type="time" id="time-input" name="time" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="month-input">Month</label>
+            <input type="month" id="month-input" name="month" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="week-input">Week</label>
+            <input type="week" id="week-input" name="week" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="range-input">Range (Slider): <span id="range-value">50</span></label>
+            <input type="range" id="range-input" name="range" min="0" max="100" value="50" style="width:100%;" oninput="document.getElementById('range-value').textContent = this.value">
+        </div>
+
+        <div class="field">
+            <label for="color-input">Color Picker</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <input type="color" id="color-input" name="color" value="#D97757" style="width:50px; height:40px; padding:0; border:1px solid var(--border); border-radius:6px; cursor:pointer;">
+                <span id="color-value">#D97757</span>
+            </div>
+            <script>document.getElementById('color-input').addEventListener('input', function() { document.getElementById('color-value').textContent = this.value; });</script>
+        </div>
+
+        <div class="field">
+            <label for="number-input">Number (with min/max/step)</label>
+            <input type="number" id="number-input" name="number" min="0" max="1000" step="10" placeholder="0-1000, step 10" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="tel-input">Telephone</label>
+            <input type="tel" id="tel-input" name="telephone" placeholder="+1 (555) 123-4567" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="url-input">URL</label>
+            <input type="url" id="url-input" name="url" placeholder="https://example.com" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+
+        <div class="field">
+            <label for="search-input">Search</label>
+            <input type="search" id="search-input" name="search" placeholder="Search..." style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;">
+        </div>
+    </div>
+
+    <script>
+        // Simulate Shadow DOM content
+        const host = document.querySelector('#shadow-root');
+        const shadow = host.attachShadow({ mode: 'open' });
+        shadow.innerHTML = `
+            <style>
+                label { display: block; font-weight: 600; margin-bottom: 8px; font-family: sans-serif; }
+                input { width: 100%; padding: 10px; border: 1px solid #E8E2D9; border-radius: 6px; box-sizing: border-box; }
+            </style>
+            <div class="field">
+                <label>Secret Shadow Field (Project Code)</label>
+                <input type="text" placeholder="SHADOW-BEYOND">
+            </div>
+        `;
+
+        // Multi-step logic
+        function nextStep() {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'block';
+        }
+        function prevStep() {
+            document.getElementById('step-1').style.display = 'block';
+            document.getElementById('step-2').style.display = 'none';
+        }
+
+        // ARIA Radio selection logic
+        function selectRadio(element) {
+            const group = element.parentElement;
+            const radios = group.querySelectorAll('[role="radio"]');
+            radios.forEach(radio => {
+                radio.setAttribute('aria-checked', 'false');
+                const dot = radio.querySelector('.radio-dot');
+                if (dot) dot.style.display = 'none';
+            });
+            element.setAttribute('aria-checked', 'true');
+            const dot = element.querySelector('.radio-dot');
+            if (dot) dot.style.display = 'block';
+        }
+
+        // Listbox toggle logic
+        function toggleListbox(listboxId, combobox) {
+            const listbox = document.getElementById(listboxId);
+            const isExpanded = combobox.getAttribute('aria-expanded') === 'true';
+            listbox.style.display = isExpanded ? 'none' : 'block';
+            combobox.setAttribute('aria-expanded', !isExpanded);
+        }
+
+        // Option selection for single-select listbox
+        function selectOption(option, listboxId) {
+            const listbox = document.getElementById(listboxId);
+            const combobox = document.querySelector(`[aria-controls="${listboxId}"]`);
+
+            // Clear previous selection
+            listbox.querySelectorAll('[role="option"]').forEach(opt => {
+                opt.setAttribute('aria-selected', 'false');
+                opt.style.background = '';
+            });
+
+            // Set new selection
+            option.setAttribute('aria-selected', 'true');
+            option.style.background = 'var(--bg)';
+
+            // Update combobox display
+            combobox.querySelector('.selected-value').textContent = option.textContent;
+
+            // Close listbox
+            listbox.style.display = 'none';
+            combobox.setAttribute('aria-expanded', 'false');
+        }
+
+        // Multi-select option toggle
+        function toggleMultiOption(option) {
+            const isSelected = option.getAttribute('aria-selected') === 'true';
+            option.setAttribute('aria-selected', !isSelected);
+            option.style.background = !isSelected ? 'var(--bg)' : '';
+        }
+
+        // City autocomplete filter
+        function filterCities(input) {
+            const listbox = document.getElementById('city-listbox');
+            const options = listbox.querySelectorAll('[role="option"]');
+            const filter = input.value.toLowerCase();
+
+            if (filter.length > 0) {
+                listbox.style.display = 'block';
+                input.setAttribute('aria-expanded', 'true');
+                options.forEach(option => {
+                    const text = option.textContent.toLowerCase();
+                    option.style.display = text.includes(filter) ? 'block' : 'none';
+                });
+            } else {
+                listbox.style.display = 'none';
+                input.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Contenteditable placeholder behavior
+        document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+            const placeholder = el.getAttribute('data-placeholder');
+            if (placeholder && el.textContent.trim() === '') {
+                el.style.color = 'gray';
+                el.textContent = placeholder;
+            }
+
+            el.addEventListener('focus', function() {
+                if (this.textContent === placeholder) {
+                    this.textContent = '';
+                    this.style.color = '';
+                }
+            });
+
+            el.addEventListener('blur', function() {
+                if (this.textContent.trim() === '') {
+                    this.style.color = 'gray';
+                    this.textContent = placeholder;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
